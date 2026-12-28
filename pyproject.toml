@@ -3,8 +3,8 @@ name = "api"
 version = "0.1.0"
 description = "A FastAPI service template."
 readme = "README.md"
-authors = [{ name = "Will Rice", email = "wrice20@gmail.com" }]
 requires-python = ">=3.13"
+authors = [{ name = "Will Rice", email = "wrice20@gmail.com" }]
 dependencies = [
   "fastapi[standard]>=0.170.0",
   "httpx>=0.29.0",
@@ -20,16 +20,16 @@ dependencies = [
 requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
-[tool.uv.build-backend]
-module-name = ["api"]
-
-[tool.ruff.lint.isort]
-known-first-party = ["api"]
-
 [tool.ruff.lint]
 select = ["C", "E", "F", "I", "W", "D", "N", "B", "PTH", "ANN"]
 ignore = ["D107"]
 exclude = [".venv"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["api"]
+
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.uv.build-backend]
+module-name = ["api"]
