@@ -3,33 +3,33 @@ name = "api"
 version = "0.1.0"
 description = "A FastAPI service template."
 readme = "README.md"
-authors = [{ name = "Will Rice", email = "wrice20@gmail.com" }]
 requires-python = ">=3.13"
+authors = [{ name = "Will Rice", email = "wrice20@gmail.com" }]
 dependencies = [
-  "fastapi[standard]>=0.141.1",
-  "httpx>=0.28.1",
-  "pre-commit>=4.6.2",
+  "fastapi[standard]>=0.170.0",
+  "httpx>=0.29.0",
+  "pre-commit>=4.7.0",
   "pydocstyle>=6.3.0",
-  "pytest>=9.1.1",
-  "python-dotenv>=1.2.3",
-  "ruff>=0.16.8",
-  "ty>=0.0.83",
+  "pytest>=9.2.0",
+  "python-dotenv>=1.2.5",
+  "ruff>=0.17.8",
+  "ty>=1.5.0",
 ]
 
 [build-system]
-requires = ["uv_build>=0.12.18,<0.13"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
-[tool.uv.build-backend]
-module-name = ["api"]
+[tool.ruff.lint]
+select = ["C", "E", "F", "I", "W", "D", "N", "B", "PTH", "ANN", "ASYNC", "BLE", "DTZ", "FAST", "LOG", "PGH", "PLE", "PLW", "RUF"]
+ignore = ["D107"]
+exclude = [".venv"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["api"]
 
-[tool.ruff.lint]
-select = ["C", "E", "F", "I", "W", "D", "N", "B", "PTH", "ANN"]
-ignore = ["D107"]
-exclude = [".venv"]
-
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.uv.build-backend]
+module-name = ["api"]
